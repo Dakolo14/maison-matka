@@ -1,0 +1,181 @@
+/* Overrides layered on top of the original stylesheets for the Next.js build. */
+
+:root {
+  --fontFamily-playfair: var(--font-playfair), "Playfair Display", serif;
+  --fontFamily-lato: var(--font-lato), "Lato", sans-serif;
+  --fontFamily-poppins: var(--fontFamily-lato);
+  --fontFamily-ubuntu: var(--fontFamily-lato);
+  --fontFamily-logo: var(--font-cinzel), "Cinzel", serif;
+}
+
+/* The old site locked scrolling until its preloader finished. Never lock it. */
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+body.nav-active {
+  overflow: hidden;
+}
+
+/* Icons (lucide-react svgs replacing <ion-icon>) size like a glyph. */
+.ion {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+/* ---------- Brand lockup (header) ---------- */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+}
+.brand-mark {
+  display: block;
+  width: 56px;
+  height: auto;
+  color: var(--gold);
+}
+.brand-words {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.brand-name,
+.brand-sub {
+  margin: 0;
+  padding: 0;
+}
+.brand-name {
+  font-family: var(--fontFamily-logo);
+  font-weight: 600;
+  font-size: 2.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.brand-sub {
+  margin-top: 7px !important;
+  font-family: var(--fontFamily-lato);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+}
+.header.active .brand-mark {
+  width: 48px;
+}
+@media (max-width: 575px) {
+  .brand-mark { width: 38px; }
+  .brand-name { font-size: 1.6rem; }
+  .brand-sub { font-size: 0.85rem; }
+}
+
+/* ---------- Footer logo ---------- */
+.footer-mark {
+  display: block;
+  width: 52px;
+  height: auto;
+  color: var(--gold);
+}
+.footer-logo-text {
+  font-family: var(--fontFamily-logo);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+/* ---------- Preloader ---------- */
+.mm-preload {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  background-color: var(--deep-navy);
+  color: var(--gold);
+  transition: opacity 500ms ease, visibility 500ms ease;
+  /* Fallback: hides itself even if JavaScript never runs. */
+  animation: mm-preload-out 0.5s ease 2.5s forwards;
+}
+.mm-preload.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+.mm-preload-mark {
+  width: 120px;
+  height: auto;
+  animation: mm-rise 0.6s ease both;
+}
+.mm-preload-text {
+  font-family: var(--fontFamily-logo);
+  font-size: 2rem;
+  letter-spacing: 0.4em;
+  padding-inline-start: 0.4em;
+  text-transform: uppercase;
+  animation: mm-rise 0.6s ease 0.1s both;
+}
+@keyframes mm-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mm-preload-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-preload, .mm-preload-mark, .mm-preload-text { animation-duration: 0.01s; }
+}
+
+/* Placeholder headshot for agents without a photo yet. */
+.agent-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Confirmation shown after a form is submitted. */
+.form-success {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 48px 32px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--stone);
+  border-radius: 12px;
+}
+.form-success h2 {
+  font-family: var(--fontFamily-playfair);
+  font-size: 3rem;
+  color: var(--deep-navy);
+  margin-bottom: 12px;
+}
+.form-success p {
+  color: var(--davys-grey);
+}
+
+.listing-price {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--deep-navy);
+}
+
+/* FAQ headers are buttons now (keyboard accessible); keep the original look. */
+button.faq-custom-scope__header {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}

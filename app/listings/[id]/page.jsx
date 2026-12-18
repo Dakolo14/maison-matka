@@ -3,15 +3,16 @@ import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import PropertyGallery from "@/components/listings/PropertyGallery";
-import { formatPrice, getProperty, isRental, properties } from "@/lib/properties";
+import { getPublishedProperties, getPublishedProperty } from "@/lib/db";
+import { formatPrice, isRental } from "@/lib/properties";
 
-export function generateStaticParams() {
-  return properties.map((p) => ({ id: p.id }));
+export async function generateStaticParams() {
+  return (await getPublishedProperties()).map((p) => ({ id: p.id }));
 }
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const p = getProperty(id);
+  const p = await getPublishedProperty(id);
   if (!p) return {};
   return {
     title: `${p.title} | Maison Matka`,
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }) {
 
 export default async function PropertyDetailsPage({ params }) {
   const { id } = await params;
-  const p = getProperty(id);
+  const p = await getPublishedProperty(id);
   if (!p) notFound();
 
   return (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ListingsBrowser from "@/components/listings/ListingsBrowser";
-import { properties } from "@/lib/properties";
+import { getPublishedProperties } from "@/lib/db";
 
 export const metadata = {
   title: "Property Listings | Maison Matka Management",
@@ -8,7 +8,8 @@ export const metadata = {
     "Browse our curated list of properties for rent and sale in Calgary and Red Deer. Find your next home or investment opportunity with Maison Matka.",
 };
 
-export default function Page() {
+export default async function Page() {
+  const properties = await getPublishedProperties();
   return (
     <>
       <div className="main-content">

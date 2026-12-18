@@ -1,8 +1,9 @@
 import { jobs } from "@/lib/jobs";
-import { properties } from "@/lib/properties";
+import { getPublishedProperties } from "@/lib/db";
 import { site } from "@/lib/site";
 
-export default function sitemap() {
+export default async function sitemap() {
+  const properties = await getPublishedProperties();
   const pages = [
     "",
     "/about",

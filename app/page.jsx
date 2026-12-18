@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { formatPrice, properties } from "@/lib/properties";
-
-const featured = properties.filter((p) => p.featured);
+import { getPublishedProperties } from "@/lib/db";
+import { formatPrice } from "@/lib/properties";
 
 export const metadata = {
   title: "Maison Matka Management | Property Management Calgary & Red Deer",
@@ -10,7 +9,8 @@ export const metadata = {
     "Maison Matka delivers world-class property management in Calgary and Red Deer. Specializing in short-term rentals, long-term tenants, and investor support.",
 };
 
-export default function Page() {
+export default async function Page() {
+  const featured = (await getPublishedProperties()).filter((p) => p.featured);
   return (
     <>
       {/* Hero */}

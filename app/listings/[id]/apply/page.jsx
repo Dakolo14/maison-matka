@@ -1,21 +1,22 @@
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import SubmitForm from "@/components/SubmitForm";
-import { getProperty, isRental, properties, propertyRef } from "@/lib/properties";
+import { getPublishedProperties, getPublishedProperty } from "@/lib/db";
+import { isRental, propertyRef } from "@/lib/properties";
 
-export function generateStaticParams() {
-  return properties.map((p) => ({ id: p.id }));
+export async function generateStaticParams() {
+  return (await getPublishedProperties()).map((p) => ({ id: p.id }));
 }
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const p = getProperty(id);
+  const p = await getPublishedProperty(id);
   return p ? { title: `Apply: ${p.title} | Maison Matka`, robots: { index: false } } : {};
 }
 
 export default async function PropertyApplicationPage({ params }) {
   const { id } = await params;
-  const p = getProperty(id);
+  const p = await getPublishedProperty(id);
   if (!p) notFound();
 
   return (
